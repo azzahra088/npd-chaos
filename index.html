@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>NPD: A Little Bit of Chaos</title>
+<style>
+:root{--bd:#0f2c59;--bm:#1d5d9b;--bl:#75c2f6;--ym:#f4d160;--yb:#fbeeac;--cr:#fffdf5;--rd:#e63946;--gn:#2a9d8f;--ik:#141e30}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bd);background-image:radial-gradient(var(--bm) 2px,transparent 2px);background-size:28px 28px;font-family:system-ui,-apple-system,sans-serif;color:var(--ik);display:flex;justify-content:center;align-items:center;min-height:100dvh;overflow:hidden}
+#app{width:100%;max-width:430px;height:100dvh;max-height:800px;background:var(--cr);border:4px solid var(--ik);box-shadow:7px 7px 0 var(--ym);display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:460px){#app{height:92dvh;border-radius:22px}}
+.top{background:var(--bm);color:var(--yb);padding:10px 14px;border-bottom:4px solid var(--ik);display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:12px}
+.tag{background:var(--ym);color:var(--ik);padding:3px 8px;border:2px solid var(--ik);border-radius:6px;box-shadow:2px 2px 0 var(--ik)}
+.scr{display:none;flex:1;flex-direction:column;padding:14px;overflow-y:auto;gap:12px}
+.scr.on{display:flex}
+.box{background:#fff;border:3px solid var(--ik);border-radius:16px;padding:14px;box-shadow:4px 4px 0 var(--bl);text-align:center}
+.btn{font-weight:800;font-size:16px;padding:12px 16px;border:3px solid var(--ik);border-radius:14px;background:var(--ym);color:var(--ik);box-shadow:4px 4px 0 var(--ik);cursor:pointer}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ik)}
+.btn-w{background:#fff}
+.btn-s{padding:7px 11px;font-size:12px;border-radius:10px;box-shadow:2px 2px 0 var(--ik)}
+.av{width:76px;height:76px;border:3px solid var(--ik);border-radius:14px;background:linear-gradient(180deg,#dff1ff,#fbeeac);box-shadow:3px 3px 0 var(--ik);display:flex;align-items:flex-end;justify-content:center;flex-shrink:0;overflow:hidden}
+.av svg{width:68px;height:68px;shape-rendering:crispEdges}
+.card{background:#fff;border:3px solid var(--ik);border-radius:16px;padding:10px;display:flex;align-items:center;gap:12px;box-shadow:4px 4px 0 var(--bm);cursor:pointer}
+.card:active{transform:scale(.98)}
+.hud{display:flex;justify-content:space-between;align-items:center;background:var(--ym);border:3px solid var(--ik);border-radius:12px;padding:8px 10px;box-shadow:3px 3px 0 var(--ik);font-weight:800;font-size:12px;text-align:center}
+.hud b{display:block;font-size:15px;color:var(--bd)}
+.stage{flex:1;border:3px solid var(--ik);border-radius:16px;background:#eef7ff;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.ov{position:absolute;inset:0;background:rgba(15,44,89,.9);z-index:10;display:flex;justify-content:center;align-items:center;padding:16px}
+.ov-in{background:var(--cr);border:3px solid var(--ik);border-radius:16px;padding:16px;text-align:center;box-shadow:5px 5px 0 var(--ym);width:100%}
+#cv{width:100%;height:100%;display:block;touch-action:none}
+.niky{flex:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:12px;text-align:center}
+.bar-w{width:100%;height:20px;background:#fff;border:3px solid var(--ik);border-radius:99px;overflow:hidden}
+.bar-f{height:100%;width:80%;background:linear-gradient(90deg,var(--rd),var(--ym),var(--gn))}
+.act-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.act{background:#fff;border:3px solid var(--ik);border-radius:12px;padding:9px 4px;font-weight:800;font-size:12px;box-shadow:3px 3px 0 var(--ik);cursor:pointer}
+.act:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ik)}
+.mem{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:auto 0}
+.mc{background:#fff;border:3px solid var(--ik);border-radius:12px;padding:10px 6px;text-align:center;box-shadow:3px 3px 0 var(--ym);min-height:84px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;font-weight:800;font-size:12px}
+.mc.hid{background:var(--bm);color:var(--ym)}
+.mc.ok{background:#d8f3dc;border-color:var(--gn);box-shadow:3px 3px 0 var(--gn)}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top"><span class="tag">★ NPD ARCADE</span><span id="hdr">NEW PUSAT DUNIA</span></div>
+
+  <div id="sHome" class="scr on" style="justify-content:center;align-items:center">
+    <div class="box" style="width:100%">
+      <div style="font-size:12px;font-weight:800;background:var(--bl);display:inline-block;padding:4px 10px;border:2px solid var(--ik);border-radius:99px">✨ A LITTLE BIT OF CHAOS ✨</div>
+      <h1 style="margin:10px 0 6px;font-size:22px;color:var(--bd)">NPD CHAOS MINI-GAME</h1>
+      <p style="margin:0;font-size:13px;color:#333">Pilih karakter blok NPD dan selesaikan misinya!</p>
+      <div style="display:flex;justify-content:center;gap:10px;margin:14px 0">
+        <div class="av" id="hAvM"></div><div class="av" id="hAvN"></div><div class="av" id="hAvK"></div>
+      </div>
+      <button class="btn" style="width:85%" onclick="go('sSel')">▶ PLAY</button>
+      <div style="margin-top:10px;font-size:12px;font-weight:700">★ Best: <span id="bestV">0</span></div>
+    </div>
+  </div>
+
+  <div id="sSel" class="scr">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <button class="btn btn-w btn-s" onclick="go('sHome')">← Menu</button>
+      <b style="color:var(--bd)">PILIH KARAKTER ★</b>
+    </div>
+    <div class="card" onclick="prep('mario')"><div class="av" id="cAvM"></div><div><div style="font-weight:800;color:var(--bd)">MARIO CAESAR</div><div style="font-size:11px;font-weight:700;background:var(--ym);display:inline-block;padding:2px 6px;border-radius:5px;border:1.5px solid var(--ik)">🍜 Seblak Mission</div><p style="margin:4px 0 0;font-size:12px;color:#444">Kumpulin seblak, hindari cabai pedas!</p></div></div>
+    <div class="card" onclick="prep('niky')"><div class="av" id="cAvN"></div><div><div style="font-weight:800;color:var(--bd)">NIKY PUTRA</div><div style="font-size:11px;font-weight:700;background:var(--ym);display:inline-block;padding:2px 6px;border-radius:5px;border:1.5px solid var(--ik)">⚡ Anti-Ngantuk</div><p style="margin:4px 0 0;font-size:12px;color:#444">Jaga Niky tetap melek sesuai perintah!</p></div></div>
+    <div class="card" onclick="prep('kev')"><div class="av" id="cAvK"></div><div><div style="font-weight:800;color:var(--bd)">LUQMAN HAKIM / KEV</div><div style="font-size:11px;font-weight:700;background:var(--ym);display:inline-block;padding:2px 6px;border-radius:5px;border:1.5px solid var(--ik)">🕵️ NPC Memory Test</div><p style="margin:4px 0 0;font-size:12px;color:#444">Hafalin nama NPC lalu cocokkan!</p></div></div>
+  </div>
+
+  <div id="sGame" class="scr">
+    <div class="hud">
+      <button class="btn btn-w btn-s" onclick="homeNow()">🏠</button>
+      <div>SKOR<b id="hSc">0</b></div>
+      <div>WAKTU<b id="hTm">30</b></div>
+      <div>NYAWA<b id="hLv">❤️❤️❤️</b></div>
+    </div>
+    <div class="stage">
+      <div class="ov" id="ov">
+        <div class="ov-in">
+          <div class="av" id="bAv" style="margin:0 auto 8px"></div>
+          <h3 id="bTi" style="margin:0 0 6px;color:var(--bd)">Misi</h3>
+          <p id="bDe" style="margin:0 0 14px;font-size:13px;color:#333"></p>
+          <button class="btn" style="width:100%" onclick="runGame()">MULAI 🚀</button>
+        </div>
+      </div>
+
+      <div id="gMario" style="display:none;width:100%;height:100%;position:relative">
+        <canvas id="cv"></canvas>
+        <div style="position:absolute;bottom:6px;width:100%;text-align:center;font-size:11px;font-weight:800;color:var(--bd)">👈 Geser kiri / kanan 👉</div>
+      </div>
+
+      <div id="gNiky" class="niky" style="display:none">
+        <div style="width:100%"><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-bottom:3px"><span>🔋 MELEK</span><span id="nPct">80%</span></div><div class="bar-w"><div class="bar-f" id="nBar"></div></div></div>
+        <div class="av" id="nAv" style="width:110px;height:110px;border-radius:20px"></div>
+        <div class="box" style="padding:9px;width:100%"><div id="nAsk" style="font-size:14px;font-weight:800"></div></div>
+        <div class="act-g">
+          <button class="act" onclick="actN('kopi')"><div style="font-size:22px">☕</div>Es Kopi</button>
+          <button class="act" onclick="actN('lagu')"><div style="font-size:22px">🔊</div>Lagu</button>
+          <button class="act" onclick="actN('air')"><div style="font-size:22px">💦</div>Cuci Muka</button>
+        </div>
+      </div>
+
+      <div id="gKev" class="mem" style="display:none">
+        <div id="kBan" style="background:var(--bd);color:var(--yb);padding:7px;border-radius:10px;text-align:center;font-size:12px;font-weight:700">👀 Hafalkan NPC!</div>
+        <div class="grid" id="kGrid"></div>
+        <div style="text-align:center;font-size:11px;font-weight:800;color:var(--bd)">Ronde <span id="kRnd">1</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sEnd" class="scr" style="justify-content:center">
+    <div class="box">
+      <div class="av" id="eAv" style="margin:0 auto 8px"></div>
+      <h2 id="eNm" style="margin:0;color:var(--bd)">HASIL</h2>
+      <p id="eMsg" style="margin:6px 0 12px;font-size:13px;color:#444"></p>
+      <div style="font-size:28px;font-weight:900;background:var(--ym);border:3px solid var(--ik);border-radius:14px;padding:10px;box-shadow:4px 4px 0 var(--ik)" id="eSc">0</div>
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button class="btn btn-w" style="flex:1" onclick="homeNow()">🏠 Menu</button>
+        <button class="btn" style="flex:1" onclick="prep(cur)">🔄 Main Lagi</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const AV={
+  mario:`<svg viewBox="0 0 16 16"><rect x="4" y="1" width="8" height="3" fill="#18181b"/><rect x="3" y="2" width="10" height="2" fill="#18181b"/><rect x="4" y="4" width="8" height="5" fill="#e6b08a"/><rect x="4" y="5" width="3" height="2" fill="#a17838"/><rect x="9" y="5" width="3" height="2" fill="#a17838"/><rect x="7" y="5" width="2" height="1" fill="#5c4018"/><rect x="7" y="8" width="2" height="1" fill="#b87356"/><rect x="2" y="9" width="12" height="7" fill="#58694b"/><rect x="7" y="10" width="2" height="6" fill="#d97724"/><rect x="7" y="11" width="2" height="1" fill="#60a5fa"/><rect x="7" y="13" width="2" height="1" fill="#facc15"/></svg>`,
+  niky:`<svg viewBox="0 0 16 16"><rect x="4" y="1" width="8" height="2" fill="#18181b"/><rect x="3" y="2" width="4" height="3" fill="#18181b"/><rect x="9" y="2" width="4" height="3" fill="#18181b"/><rect x="4" y="3" width="8" height="6" fill="#eec09b"/><rect x="4" y="5" width="3" height="2" fill="#785338"/><rect x="9" y="5" width="3" height="2" fill="#785338"/><rect x="7" y="5" width="2" height="1" fill="#4a3222"/><rect x="7" y="8" width="2" height="1" fill="#c78269"/><rect x="2" y="9" width="12" height="7" fill="#3b76a8"/><rect x="6" y="9" width="4" height="7" fill="#18181b"/><rect x="7" y="11" width="2" height="2" fill="#facc15"/><rect x="3" y="11" width="2" height="2" fill="#facc15"/><rect x="11" y="11" width="2" height="2" fill="#facc15"/></svg>`,
+  kev:`<svg viewBox="0 0 16 16"><rect x="4" y="1" width="8" height="2" fill="#18181b"/><rect x="3" y="2" width="10" height="2" fill="#18181b"/><rect x="4" y="4" width="8" height="5" fill="#ecc09c"/><rect x="3" y="5" width="10" height="2" fill="#09090b"/><rect x="7" y="8" width="2" height="1" fill="#c27d63"/><rect x="2" y="9" width="12" height="7" fill="#141417"/><rect x="7" y="9" width="2" height="7" fill="#b91c1c"/><rect x="7" y="11" width="1" height="1" fill="#fde047"/><rect x="8" y="13" width="1" height="1" fill="#fde047"/></svg>`
+};
+const INFO={
+  mario:{n:"MARIO CAESAR",t:"🍜 Seblak Mission",d:"Geser ke kiri/kanan buat tangkap Seblak (+10) & Cireng (+15). Hindari Cabai & Api!"},
+  niky:{n:"NIKY PUTRA",t:"⚡ Anti-Ngantuk",d:"Klik tombol yang sesuai perintah sebelum energi melek Niky habis!"},
+  kev:{n:"LUQMAN HAKIM / KEV",t:"🕵️ NPC Memory Test",d:"Hafalin nama NPC sebentar, lalu cocokkan pasangan yang sama!"}
+};
+let cur="mario",sc=0,tm=30,lv=3,play=false,tIv=null,raf=null,nIv=null;
+let best=Number(localStorage.getItem("npd_best")||0);
+document.getElementById("bestV").textContent=best;
+[["hAvM","cAvM","mario"],["hAvN","cAvN","niky"],["hAvK","cAvK","kev"]].forEach(([a,b,k])=>{document.getElementById(a).innerHTML=AV[k];document.getElementById(b).innerHTML=AV[k]});
+
+function go(id){document.querySelectorAll(".scr").forEach(x=>x.classList.remove("on"));document.getElementById(id).classList.add("on")}
+function stopAll(){play=false;clearInterval(tIv);cancelAnimationFrame(raf);clearInterval(nIv)}
+function homeNow(){stopAll();document.getElementById("hdr").textContent="NEW PUSAT DUNIA";go("sHome")}
+function hud(){document.getElementById("hSc").textContent=sc;document.getElementById("hTm").textContent=tm;document.getElementById("hLv").textContent=lv>0?"❤️".repeat(lv):"💀"}
+
+function prep(k){
+  cur=k;stopAll();sc=0;tm=30;lv=3;hud();
+  document.getElementById("hdr").textContent=INFO[k].n;
+  document.getElementById("bAv").innerHTML=AV[k];
+  document.getElementById("bTi").textContent=INFO[k].t;
+  document.getElementById("bDe").textContent=INFO[k].d;
+  document.getElementById("ov").style.display="flex";
+  ["gMario","gNiky","gKev"].forEach(x=>document.getElementById(x).style.display="none");
+  go("sGame");
+}
+
+function runGame(){
+  document.getElementById("ov").style.display="none";
+  play=true;sc=0;tm=30;lv=3;hud();
+  tIv=setInterval(()=>{if(!play)return;tm--;hud();if(tm<=0)finish("Waktu Habis!")},1000);
+  if(cur==="mario")startMario();
+  if(cur==="niky")startNiky();
+  if(cur==="kev")startKev();
+}
+
+function finish(msg){
+  stopAll();
+  if(sc>best){best=sc;localStorage.setItem("npd_best",best);document.getElementById("bestV").textContent=best}
+  document.getElementById("eAv").innerHTML=AV[cur];
+  document.getElementById("eNm").textContent=INFO[cur].n;
+  document.getElementById("eMsg").textContent=msg+" • "+ (sc>=100?"Gokil abis! 🔥":"Coba lagi yuk!");
+  document.getElementById("eSc").textContent=sc;
+  go("sEnd");
+}
+
+let px=120,items=[],sp=0;
+function startMario(){
+  const d=document.getElementById("gMario");d.style.display="block";
+  const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+  cv.width=d.clientWidth;cv.height=d.clientHeight;
+  px=cv.width/2-30;items=[];sp=0;
+  const mv=x=>{const r=cv.getBoundingClientRect();px=Math.max(4,Math.min(cv.width-64,x-r.left-30))};
+  cv.ontouchmove=e=>{e.preventDefault();if(e.touches[0])mv(e.touches[0].clientX)};
+  cv.ontouchstart=e=>{if(e.touches[0])mv(e.touches[0].clientX)};
+  cv.onmousemove=e=>{if(e.buttons===1)mv(e.clientX)};
+  const pool=[{e:"🍜",p:10,b:0},{e:"🥟",p:15,b:0},{e:"🌶️",p:0,b:1},{e:"🔥",p:0,b:1}];
+  function loop(){
+    if(!play||cur!=="mario")return;
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.fillStyle="#f4d160";ctx.fillRect(0,cv.height-22,cv.width,22);
+    ctx.fillStyle="#58694b";ctx.fillRect(px,cv.height-82,60,60);
+    ctx.fillStyle="#e6b08a";ctx.fillRect(px+12,cv.height-86,36,24);
+    ctx.fillStyle="#18181b";ctx.fillRect(px+12,cv.height-92,36,8);
+    if(++sp%30===0){const o=pool[Math.floor(Math.random()*pool.length)];items.push({...o,x:Math.random()*(cv.width-38)+4,y:-30,s:3.6+Math.random()*2})}
+    ctx.font="30px sans-serif";
+    for(let i=items.length-1;i>=0;i--){
+      const it=items[i];it.y+=it.s;ctx.fillText(it.e,it.x,it.y+26);
+      if(it.x<px+54&&it.x+28>px+6&&it.y+28>cv.height-84&&it.y<cv.height-22){
+        if(it.b){lv--;hud();if(lv<=0){finish("Kepedesan!");return}}else{sc+=it.p;hud()}
+        items.splice(i,1);continue;
+      }
+      if(it.y>cv.height)items.splice(i,1);
+    }
+    raf=requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+let en=80,need="kopi";
+const NASK=[{k:"kopi",t:"Niky nguap! Kasih ES KOPI! ☕"},{k:"lagu",t:"Sepi banget! SETEL LAGU! 🔊"},{k:"air",t:"Hampir merem! CUCI MUKA! 💦"}];
+function startNiky(){
+  document.getElementById("gNiky").style.display="flex";
+  document.getElementById("nAv").innerHTML=AV.niky;
+  en=80;nextN();updN();
+  nIv=setInterval(()=>{if(!play||cur!=="niky")return;en-=2.6;if(en<=0){en=0;updN();finish("Niky Ketiduran!")}updN()},150);
+}
+function nextN(){const o=NASK[Math.floor(Math.random()*NASK.length)];need=o.k;document.getElementById("nAsk").textContent=o.t}
+function updN(){const p=Math.max(0,Math.min(100,Math.round(en)));document.getElementById("nBar").style.width=p+"%";document.getElementById("nPct").textContent=p+"%"}
+function actN(k){
+  if(!play||cur!=="niky")return;
+  if(k===need){sc+=15;en=Math.min(100,en+22);nextN()}
+  else{lv--;en=Math.max(5,en-12);if(lv<=0){hud();finish("Salah Bantuan!");return}}
+  hud();updN();
+}
+
+const NPCS=[{i:"p",e:"🦺",n:"Bang Parkir"},{i:"k",e:"🍲",n:"Mpok Kantin"},{i:"o",e:"🐈",n:"Preman Oren"},{i:"b",e:"📦",n:"Kurir Kilat"}];
+let rnd=1,cds=[],fl=[],lk=false;
+function startKev(){document.getElementById("gKev").style.display="flex";rnd=1;mkRnd()}
+function mkRnd(){
+  document.getElementById("kRnd").textContent=rnd;fl=[];lk=true;
+  const p=NPCS.slice().sort(()=>Math.random()-.5).slice(0,3);
+  cds=[...p,...p].sort(()=>Math.random()-.5).map((x,idx)=>({...x,idx,ok:0,op:1}));
+  drawK();document.getElementById("kBan").textContent="👀 Hafalkan nama NPC!";
+  setTimeout(()=>{if(!play||cur!=="kev")return;cds.forEach(c=>c.op=0);lk=false;drawK();document.getElementById("kBan").textContent="❓ Cocokkan 2 kartu yang sama!"},2400);
+}
+function drawK(){
+  const g=document.getElementById("kGrid");g.innerHTML="";
+  cds.forEach((c,idx)=>{
+    const d=document.createElement("div");
+    d.className="mc"+(c.ok?" ok":(!c.op?" hid":""));
+    d.innerHTML=c.ok||c.op?`<div style="font-size:24px">${c.e}</div><div>${c.n}</div>`:`<div style="font-size:22px">★</div><div>NPC #${idx+1}</div>`;
+    d.onclick=()=>tapK(idx);g.appendChild(d);
+  });
+}
+function tapK(idx){
+  if(lk||!play||cur!=="kev")return;const c=cds[idx];if(c.ok||c.op)return;
+  c.op=1;fl.push(idx);drawK();
+  if(fl.length===2){
+    lk=true;const[a,b]=fl;
+    if(cds[a].i===cds[b].i){
+      cds[a].ok=cds[b].ok=1;sc+=20;hud();fl=[];lk=false;drawK();
+      if(cds.every(x=>x.ok)){rnd++;tm+=4;hud();setTimeout(()=>{if(play&&cur==="kev")mkRnd()},700)}
+    }else{
+      lv--;hud();if(lv<=0){setTimeout(()=>finish("Lupa NPC!"),350);return}
+      setTimeout(()=>{cds[a].op=cds[b].op=0;fl=[];lk=false;drawK()},700);
+    }
+  }
+}
+</script>
+</body>
+  </html>
+      
